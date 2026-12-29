@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="Asisten pengisian Microsoft Forms harian.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Form Assistant</title>
+  <style>
+    :root{--navy:#102a43;--blue:#2563eb;--ink:#172b4d;--muted:#62748a;--line:#e5eaf0;--bg:#f4f7fb;--green:#16845b}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .wrap{max-width:560px;margin:auto;padding:env(safe-area-inset-top) 18px calc(28px + env(safe-area-inset-bottom))}
+    header{background:linear-gradient(135deg,#102a43,#174a73);color:#fff;margin:0 -18px 20px;padding:30px 22px 26px;border-radius:0 0 26px 26px}
+    .brand{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#c8d9ea;font-weight:700}
+    h1{font-size:29px;margin:10px 0 7px;letter-spacing:-.03em} header p{color:#d9e6f2;margin:0;font-size:14px;line-height:1.5}
+    .step{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px;font-weight:700;margin:18px 0 10px}
+    .step .pill{background:#e8eef7;border-radius:99px;padding:6px 10px}
+    .card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 4px 16px rgba(16,42,67,.04)}
+    h2{font-size:18px;margin:0 0 14px} label{display:block;font-size:13px;font-weight:650;margin:13px 0 7px;color:#34465b}
+    input,select{width:100%;height:48px;border:1px solid #d5dde7;border-radius:11px;padding:0 13px;font:inherit;color:var(--ink);background:#fff;outline:none}
+    input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb1a}
+    .choice{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:11px;margin-top:8px}
+    .choice input{width:18px;height:18px;accent-color:var(--blue)}
+    .choice label{margin:0;font-size:14px;font-weight:600}
+    .btn{width:100%;border:0;border-radius:12px;padding:15px 16px;font-size:15px;font-weight:750;cursor:pointer}
+    .primary{background:var(--blue);color:white;box-shadow:0 6px 14px #2563eb30}
+    .secondary{background:#eaf1fb;color:#174a73}
+    .ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+    .btn:active{transform:scale(.99)} .actions{display:grid;gap:10px;margin-top:16px}
+    .hint{font-size:12px;line-height:1.5;color:var(--muted);margin:10px 2px}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .status{font-size:12px;color:var(--green);font-weight:700}
+    .copyrow{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:11px 0}
+    .copyrow:last-child{border:0}.copyrow .val{flex:1;min-width:0}.copyrow small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}.copyrow strong{font-size:13px;overflow-wrap:anywhere}
+    .copy{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;color:var(--blue);font-weight:700}
+    .hidden{display:none!important} footer{text-align:center;color:#8492a6;font-size:11px;padding:16px 4px}
+    .notice{background:#fff8e7;border:1px solid #f3dfad;color:#75551b;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;margin:12px 0}
+    .check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+    .check:last-child{border:0}.check input{width:18px;height:18px;margin:0;accent-color:var(--green);flex:none}
+    .check label{margin:0;font-size:14px;font-weight:550}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">📝 Form Assistant</div>
+    <h1>Daily Form</h1>
+    <p>Siapkan data, buka Microsoft Forms, lalu periksa dan kirim dengan aman.</p>
+  </header>
+
+  <section id="welcome">
+    <div class="card">
+      <div class="row"><h2>Siap mengisi form?</h2><span class="status">● Data tersimpan di perangkat</span></div>
+      <p class="hint">Data awal sudah disiapkan. Kamu bisa mengubahnya sebelum memulai.</p>
+      <button class="btn primary" id="startBtn">START</button>
+    </div>
+  </section>
+
+  <section id="editor" class="hidden">
+    <div class="step"><span class="pill">LANGKAH 1</span> DATA PERSONAL</div>
+    <div class="card">
+      <h2>Personal Information</h2>
+      <label for="formUrl">URL Microsoft Forms</label>
+      <input id="formUrl" type="url" value="https://forms.cloud.microsoft/r/8yhKsGufm9" autocomplete="url">
+      <label for="nama">Nama</label><input id="nama" value="" autocomplete="name">
+      <label for="nip">NIP</label><input id="nip" value="" inputmode="numeric">
+      <label for="direktorat">Direktorat Anda</label>
+      <select id="direktorat"><option>INFORMATION TECHNOLOGY</option></select>
+      <label for="unit">Unit Kerja</label>
+      <select id="unit"><option>IT APPLICATION DELIVERY GROUP</option></select>
+      <label for="hp">No. HP</label><input id="hp" value="" inputmode="tel" autocomplete="tel">
+    </div>
+    <div class="card">
+      <h2>Konfirmasi</h2>
+      <label>Profile picture saya menggunakan ...</label>
+      <div class="choice"><input type="radio" name="profile" id="profileYes" checked><label for="profileYes">Sudah</label></div>
+      <label>WhatsApp About/Note saya menggunakan pesan ...</label>
+      <div class="choice"><input type="radio" name="wa" id="waYes" checked><label for="waYes">Sudah</label></div>
+      <div class="actions">
+        <button class="btn primary" id="prepareBtn">SIMPAN & LANJUTKAN</button>
+        <button class="btn ghost" id="backBtn">Kembali</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="ready" class="hidden">
+    <div class="step"><span class="pill">LANGKAH 2</span> SIAPKAN PENGISIAN</div>
+    <div class="card">
+      <div class="row"><h2>Data siap digunakan</h2><span class="status">✓ Tersimpan</span></div>
+      <div id="summary"></div>
+      <p class="hint">Tekan tombol salin di samping setiap data bila perlu. Buka form dan isi sesuai urutan pertanyaan.</p>
+      <div class="actions">
+        <button class="btn primary" id="openFormBtn">BUKA MICROSOFT FORMS ↗</button>
+        <button class="btn secondary" id="checkBtn">LANJUT KE CHECKLIST</button>
+        <button class="btn ghost" id="editBtn">Ubah data</button>
+      </div>
+    </div>
+    <div class="notice"><b>Catatan iPhone:</b> iOS membatasi aplikasi web mengisi field di situs lain secara langsung. Karena itu aplikasi ini menyiapkan data, tombol salin, dan membuka Forms; pengisian serta Submit dilakukan di Microsoft Forms.</div>
+  </section>
+
+  <section id="checklist" class="hidden">
+    <div class="step"><span class="pill">LANGKAH 3</span> PERIKSA & KIRIM</div>
+    <div class="card">
+      <h2>Checklist pengisian</h2>
+      <div class="check"><input type="checkbox" id="c1"><label for="c1">Nama sudah diisi</label></div>
+      <div class="check"><input type="checkbox" id="c2"><label for="c2">NIP sudah diisi</label></div>
+      <div class="check"><input type="checkbox" id="c3"><label for="c3">Direktorat: INFORMATION TECHNOLOGY</label></div>
+      <div class="check"><input type="checkbox" id="c4"><label for="c4">Unit Kerja: IT APPLICATION DELIVERY GROUP</label></div>
+      <div class="check"><input type="checkbox" id="c5"><label for="c5">No. HP sudah diisi</label></div>
+      <div class="check"><input type="checkbox" id="c6"><label for="c6">Profile Picture: Sudah</label></div>
+      <div class="check"><input type="checkbox" id="c7"><label for="c7">WhatsApp About/Note: Sudah</label></div>
+      <div class="actions">
+        <button class="btn primary" id="reopenBtn">BUKA FORM LAGI ↗</button>
+        <button class="btn secondary" id="doneBtn">SELESAI — SUDAH SUBMIT</button>
+        <button class="btn ghost" id="restartBtn">Kembali ke data</button>
+      </div>
+      <p class="hint">Tombol “Sudah Submit” hanya menutup alur di aplikasi ini. Pastikan Microsoft Forms menampilkan konfirmasi pengiriman sebelum menekannya.</p>
+    </div>
+  </section>
+  <footer>Form Assistant · Data disimpan lokal di browser iPhone kamu.</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const sections = ["welcome","editor","ready","checklist"];
+function show(id){sections.forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function readData(){return {
+  url:$("formUrl").value.trim(), nama:$("nama").value.trim(), nip:$("nip").value.trim(),
+  direktorat:$("direktorat").value, unit:$("unit").value, hp:$("hp").value.trim(),
+  profile:$("profileYes").checked?"Sudah":"", wa:$("waYes").checked?"Sudah":""
+};}
+function save(){localStorage.setItem("formAssistantData",JSON.stringify(readData()));}
+function load(){try{const d=JSON.parse(localStorage.getItem("formAssistantData")||"null");if(!d)return;
+  $("formUrl").value=d.url||$("formUrl").value;$("nama").value=d.nama||"";$("nip").value=d.nip||"";
+  $("direktorat").value=d.direktorat||"INFORMATION TECHNOLOGY";$("unit").value=d.unit||"IT APPLICATION DELIVERY GROUP";
+  $("hp").value=d.hp||"";$("profileYes").checked=d.profile==="Sudah";$("waYes").checked=d.wa==="Sudah";
+}catch(e){}}
+function validUrl(){try{const u=new URL($("formUrl").value);return u.protocol==="https:";}catch(e){return false;}}
+function openForm(){save();if(!validUrl()){alert("Masukkan URL HTTPS Microsoft Forms yang valid.");return;}window.open($("formUrl").value,"_blank","noopener");}
+function renderSummary(){const d=readData();const rows=[["Nama",d.nama],["NIP",d.nip],["Direktorat",d.direktorat],["Unit Kerja",d.unit],["No. HP",d.hp],["Profile Picture",d.profile],["WhatsApp About/Note",d.wa]];
+  $("summary").innerHTML="";rows.forEach(([k,v])=>{const r=document.createElement("div");r.className="copyrow";
+    const val=document.createElement("div");val.className="val";const sm=document.createElement("small");sm.textContent=k;const strong=document.createElement("strong");strong.textContent=v;val.append(sm,strong);
+    const b=document.createElement("button");b.className="copy";b.textContent="Salin";b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(v);b.textContent="Tersalin ✓";setTimeout(()=>b.textContent="Salin",1300);}catch(e){alert("Tidak bisa menyalin otomatis. Pilih teks ini secara manual: "+v);}});
+    r.append(val,b);$("summary").append(r);
+  });
+}
+$("startBtn").onclick=()=>{load();show("editor");};
+$("backBtn").onclick=()=>show("welcome");
+$("prepareBtn").onclick=()=>{const d=readData();if(!d.nama||!d.nip||!d.hp){alert("Lengkapi Nama, NIP, dan No. HP terlebih dahulu.");return;}if(!validUrl()){alert("Masukkan URL HTTPS Microsoft Forms yang valid.");return;}save();renderSummary();show("ready");};
+$("openFormBtn").onclick=openForm;$("reopenBtn").onclick=openForm;
+$("checkBtn").onclick=()=>show("checklist");$("editBtn").onclick=()=>show("editor");$("restartBtn").onclick=()=>show("editor");
+$("doneBtn").onclick=()=>{if(!["c1","c2","c3","c4","c5","c6","c7"].every(id=>$(id).checked)){if(!confirm("Belum semua checklist dicentang. Yakin sudah submit?"))return;}alert("Selesai. Terima kasih!");show("welcome");};
+load();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+</script>
+</body>
+</html>
